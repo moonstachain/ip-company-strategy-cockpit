@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>「IP 企业 → 战略仪表盘」炼成法 · 方法论蓝图</title>
+<style>
+:root{
+  /* ivory-paper · private-bank palette (与正文战略驾驶舱同源) */
+  --bg:#F4EFE3; --card:#FBF8F1; --card2:#EFE7D7; --inset:#EFE8D9;
+  --border:#DCD2BD; --border2:#C8BB9E;
+  --text:#211E18; --text2:#574F43; --text3:#8A8070;
+  --oxblood:#6E2A30; --green:#243B30; --sage:#3F5C49;
+  --gold:#A98C53; --gold-ink:#7C5F22; --ochre:#8A6A1F; --brick:#8E3A2C;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+  --disp:Georgia,"Times New Roman","Songti SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.header{position:sticky;top:0;z-index:100;background:rgba(244,239,227,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--gold)}
+.header::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--gold);opacity:.45}
+.header-inner{max-width:1280px;margin:0 auto;padding:13px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:15px}
+.mono{width:44px;height:44px;border-radius:2px;border:1px solid var(--gold);box-shadow:0 0 0 3px var(--card);display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:22px;color:var(--gold-ink);font-weight:700;flex-shrink:0}
+.brand-txt b{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:2px;color:var(--text)}
+.brand-txt span{display:block;font-size:9px;color:var(--gold-ink);letter-spacing:3px;margin-top:3px;font-weight:600;text-transform:uppercase}
+.badge{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2);padding:5px 12px;border:1px solid var(--border2);white-space:nowrap;letter-spacing:.3px}
+.badge b{color:var(--text);font-weight:700}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--ochre)}
+
+/* layout */
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px 80px;position:relative;z-index:1}
+.hero{padding:44px 0 14px}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;letter-spacing:3px;color:var(--gold-ink);text-transform:uppercase;margin-bottom:22px;padding:0 0 9px;border-bottom:1px solid var(--gold)}
+.gov{font-family:var(--serif);font-size:clamp(20px,2.5vw,32px);line-height:1.6;font-weight:600;letter-spacing:.3px;max-width:1080px;color:var(--text)}
+.gov .hl{color:var(--oxblood);font-weight:700}
+.gov .hl-g{color:var(--gold-ink);font-weight:700}
+.gov .hl-v{color:var(--green);font-weight:700}
+.gov .hl-x{color:var(--oxblood);font-weight:700;font-style:italic;font-family:var(--disp)}
+.gov small{display:block;font-size:13px;color:var(--text3);font-weight:400;margin-top:18px;letter-spacing:.3px;padding-top:14px;border-top:1px solid var(--border);line-height:1.7}
+
+/* section */
+.sec{margin-top:54px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;padding-bottom:11px;border-bottom:1px solid var(--gold)}
+.sec-rn{font-family:var(--disp);font-style:italic;font-size:15px;color:var(--gold)}
+.sec-t{font-size:18px;font-weight:700;letter-spacing:.5px;color:var(--text)}
+.sec-x{font-size:11px;color:var(--text3);margin-left:auto;letter-spacing:.5px;text-transform:uppercase}
+
+/* pipeline flow */
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;border:1px solid var(--border);background:var(--card)}
+.fnode{flex:1;min-width:120px;padding:18px 14px;text-align:center;border-right:1px solid var(--border);border-top:2px solid var(--gold);position:relative}
+.fnode:last-child{border-right:none}
+.fnode .fc{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--oxblood);letter-spacing:2px}
+.fnode .fe{font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--gold-ink);text-transform:uppercase;margin-top:5px}
+.fnode .fd{font-size:11px;color:var(--text2);margin-top:8px;line-height:1.45}
+.fnode .arr{position:absolute;right:-7px;top:50%;transform:translateY(-50%);z-index:2;color:var(--gold);font-size:13px;background:var(--card);padding:0 1px}
+
+/* first-principles */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fp{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--oxblood);border-radius:2px;padding:18px 20px}
+.fp .fpn{font-family:var(--disp);font-style:italic;font-size:13px;color:var(--gold);font-weight:700}
+.fp .fpt{font-size:15px;font-weight:700;margin:8px 0 9px;color:var(--text);line-height:1.4}
+.fp .fpd{font-size:12px;color:var(--text2);line-height:1.6}
+.fp .fpd b{color:var(--oxblood);font-weight:700}
+
+/* stage cards (details) */
+.stage{background:var(--card);border:1px solid var(--border);border-radius:2px;margin-bottom:12px;border-left:2px solid var(--gold)}
+.stage>summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.stage>summary::-webkit-details-marker{display:none}
+.stage .schar{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--oxblood);width:34px;text-align:center;flex-shrink:0}
+.stage .smid{flex:1}
+.stage .sname{font-size:14.5px;font-weight:700;color:var(--text);letter-spacing:.5px}
+.stage .sname em{font-family:var(--disp);font-style:italic;color:var(--gold-ink);font-weight:400;font-size:12px;margin-left:8px;text-transform:uppercase;letter-spacing:1px}
+.stage .sline{font-size:12px;color:var(--text2);margin-top:5px;line-height:1.5}
+.stage .smark{color:var(--gold);font-size:11px;transition:.2s;flex-shrink:0}
+.stage[open] .smark{transform:rotate(45deg)}
+.stage .sbody{padding:2px 20px 20px 70px;border-top:1px solid var(--border);margin-top:2px}
+.iorow{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12.5px;line-height:1.6}
+.iorow:last-of-type{border-bottom:none}
+.iorow .iol{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--gold-ink);text-transform:uppercase;width:64px;flex-shrink:0;padding-top:2px}
+.iorow .iov{color:var(--text2);flex:1}
+.iorow .iov b{color:var(--text);font-weight:700}
+.iorow .iov code{font-family:var(--disp);font-size:11.5px;background:var(--inset);padding:1px 5px;border:1px solid var(--border);border-radius:1px;color:var(--oxblood)}
+.n1{display:flex;gap:12px;align-items:flex-start;background:rgba(36,59,48,.05);border:1px solid var(--border);border-left:2px solid var(--green);border-radius:2px;padding:12px 15px;margin-top:14px;font-size:12.5px;line-height:1.6;color:var(--text2)}
+.n1 .tag{font-size:9px;font-weight:700;letter-spacing:1px;color:var(--green);border:1px solid var(--sage);padding:3px 8px;border-radius:1px;white-space:nowrap;margin-top:1px;text-transform:uppercase}
+.n1 b{color:var(--text);font-weight:700}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;font-size:9.5px;font-weight:700;color:var(--gold-ink);letter-spacing:.8px;padding:9px 12px;border-bottom:1px solid var(--gold);text-transform:uppercase;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;color:var(--text2);vertical-align:top;line-height:1.5}
+td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+tr:hover td{background:var(--card2)}
+td code{font-family:var(--disp);font-size:11px;color:var(--oxblood)}
+.tw{background:var(--card);border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.ok{color:var(--green);font-weight:700}
+
+/* lens cards */
+.lens{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--oxblood);border-radius:2px;padding:16px 17px}
+.lens.l2{border-top-color:var(--ochre)}.lens.l3{border-top-color:var(--sage)}.lens.l4{border-top-color:var(--gold)}
+.lens .ln{font-size:9.5px;font-weight:700;letter-spacing:1.5px;color:var(--gold-ink);text-transform:uppercase}
+.lens .lt{font-size:14px;font-weight:700;margin:9px 0 8px;color:var(--text);line-height:1.4}
+.lens .lq{font-size:11.5px;color:var(--text2);line-height:1.55;font-style:italic}
+.lens .lr{font-size:11.5px;color:var(--oxblood);margin-top:9px;padding-top:9px;border-top:1px solid var(--border);font-weight:600}
+
+/* radar + elements */
+.radar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.radar-box{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:18px;text-align:center}
+.elem li{font-size:12.5px;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--border);list-style:none;display:flex;gap:11px;line-height:1.5}
+.elem li:last-child{border-bottom:none}
+.elem li b{color:var(--text);font-weight:700;min-width:48px}
+.elem li .em{font-family:var(--disp);font-style:italic;color:var(--gold);font-weight:700;width:22px;flex-shrink:0}
+.elem li .ed{color:var(--oxblood);font-size:11px;margin-left:auto;white-space:nowrap}
+
+.foot{text-align:center;color:var(--text3);font-size:11px;margin-top:54px;padding-top:24px;border-top:1px solid var(--gold);line-height:1.9;letter-spacing:.3px}
+.foot b{color:var(--text2)}
+.exp{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--gold-ink);border:1px solid var(--gold);padding:2px 8px;border-radius:1px;vertical-align:2px;margin-left:9px;text-transform:uppercase}
+@media(max-width:980px){.g3,.g2,.g4,.radar-wrap{grid-template-columns:1fr}.stage .sbody{padding-left:20px}.fnode .arr{display:none}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mono">炼</div>
+      <div class="brand-txt"><b>「IP 企业 → 战略仪表盘」炼成法</b><span>IP-Company Strategy-Cockpit Methodology</span></div>
+    </div>
+    <div class="badge"><span class="dot"></span>方法论蓝图 · <b>N=1 实验性</b>(某直播电商 IP 企业)</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="kicker">◆ &nbsp;Governing Thought · 方法论母句</div>
+    <div class="gov">
+      把一家 IP 企业散落各处的关键信息，用一条 <span class="hl">七步管线</span>
+      <span class="hl-x">框·采·分·炼·断·现·养</span> ——
+      <span class="hl-g">全要素收集 → 层层萃取 → 收纳成一块替一把手做决策的高密度战略仪表盘</span>。
+      核心判断:<span class="hl-v">不发明新方法，而是把生态里已有的积木串成一条 IP 企业专用管线</span>。
+      <small>仪表盘是论证装置，不是数据归档。每一步都委派一个成熟 skill，本蓝图只负责编排顺序、接缝规格、质量门。配套深度手册见 METHODOLOGY.md。</small>
+    </div>
+  </section>
+
+  <!-- PIPELINE FLOW -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅰ</span><span class="sec-t">七步管线</span><span class="sec-x">先框谁的决策 → 养成活器官</span></div>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <!-- FIRST PRINCIPLES -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅱ</span><span class="sec-t">三条第一性原理</span><span class="sec-x">整条管线的宪法</span></div>
+    <div class="g3">
+      <div class="fp"><div class="fpn">原理 Ⅰ</div><div class="fpt">论断 ≠ 描述;净 ≠ 毛</div><div class="fpd">这块盘有没有替读者<b>做完决策</b>？口径有没有被<b>看穿</b>(毛 GMV → 净收入)？把数据排版排得漂亮 ≠ 洞察。</div></div>
+      <div class="fp"><div class="fpn">原理 Ⅱ</div><div class="fpt">MECE > 全面;Action Title > Topic Title</div><div class="fpd">每一章是<b>收敛</b>(互斥穷尽)还是堆叠？标题是判断句还是名词？堆 21 张图不如 4 个互斥支柱。</div></div>
+      <div class="fp"><div class="fpn">原理 Ⅲ</div><div class="fpt">仪表盘是论证装置，不是数据归档</div><div class="fpd">每一格是否都含 <b>Governing Thought × 证据 × So-What × Action</b> 四件套？看板 ≠ 数据库的可视化导出。</div></div>
+    </div>
+  </section>
+
+  <!-- SEVEN STAGES -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅲ</span><span class="sec-t">七阶段卡 · 输入→积木→输出→质量门</span><span class="sec-x">点开展开 N=1 实证</span></div>
+    <div id="stages"></div>
+  </section>
+
+  <!-- BUILDING BLOCKS MAP -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅳ</span><span class="sec-t">积木地图</span><span class="sec-x">13 引用 · 12 skill + 1 wiki 概念 · 全部已验证存在</span></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>步</th><th>积木</th><th>角色</th><th>验证</th></tr></thead>
+        <tbody id="blocks"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOUR LENSES -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅴ</span><span class="sec-t">IP 企业「四看穿」通用透镜</span><span class="sec-x">可套任意 IP 企业 · 某直播电商 IP 企业 = 4 支柱实例</span></div>
+    <div class="g4">
+      <div class="lens"><div class="ln">透镜 ①</div><div class="lt">看穿毛 GMV</div><div class="lq">报的是毛还是净？退款/取消吃掉多少？</div><div class="lr">该客户:退款 53%，净仅毛的 ~47%</div></div>
+      <div class="lens l2"><div class="ln">透镜 ②</div><div class="lt">看穿集中度</div><div class="lq">多少收入押在一个账号/平台/人？</div><div class="lr">该客户:57% 单账号 + 85% 单平台</div></div>
+      <div class="lens l3"><div class="ln">透镜 ③</div><div class="lt">看穿矩阵</div><div class="lq">多少账号 GMV=0 却背着目标？</div><div class="lr">该客户:30 账号中 ~16 个 GMV=0</div></div>
+      <div class="lens l4"><div class="ln">透镜 ④</div><div class="lt">看穿第二曲线</div><div class="lq">哪个引擎净效率最高、规模却最小？</div><div class="lr">该客户:内容电商退款仅 14.8%</div></div>
+    </div>
+  </section>
+
+  <!-- RADAR + EIGHT ELEMENTS -->
+  <section class="sec">
+    <div class="sec-h"><span class="sec-rn">Ⅵ</span><span class="sec-t">12 维密度雷达 &amp; 八元素分类法</span><span class="sec-x">现 + 分 两步的验收资产</span></div>
+    <div class="radar-wrap">
+      <div class="radar-box">
+        <svg id="radar" viewBox="0 0 360 360" width="100%" style="max-width:360px"></svg>
+        <div style="font-size:10.5px;color:var(--text3);letter-spacing:.5px;margin-top:4px;text-transform:uppercase">某直播电商 IP 企业 N=1 · 12 维信息密度自评(目标 ≥4)</div>
+      </div>
+      <div>
+        <ul class="elem" id="elements"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>「IP 企业 → 战略仪表盘」炼成法</b> · 框·采·分·炼·断·现·养 <span class="exp">N=1 实验性</span><br>
+    贯穿实证 = 某直播电商 IP 企业(直播电商) · 配套:METHODOLOGY.md(深度手册) + SKILL.md(可复用 skill) + 战略驾驶舱(N=1 成品)<br>
+    设计系统同源于象牙宣纸·私人银行(老钱风) · 零 emoji · 零发光 · 自包含单文件
+  </div>
+</div>
+
+<script>
+/* ===== data ===== */
+const FLOW=[
+  {c:'框',e:'Frame',d:'定替谁做哪个决策'},
+  {c:'采',e:'Collect',d:'全要素 7+2 渠道'},
+  {c:'分',e:'Classify',d:'八元素 MECE 落桶'},
+  {c:'炼',e:'Distill',d:'L1→L5 + 横纵双轴'},
+  {c:'断',e:'Converge',d:'金字塔收一句论断'},
+  {c:'现',e:'Render',d:'12 维高密度盘'},
+  {c:'养',e:'Govern',d:'治理三圈成器官'},
+];
+const STAGES=[
+  {c:'框',e:'Frame',line:'先定这块仪表盘要替谁做哪个决策 + 停止条件',
+   io:[['输入','一句模糊需求("看看这家公司怎么样")'],['积木','<code>research-design-gate</code> / <code>yuanli-research-max</code> P0'],['输出','1 个可证伪决策问题 + 受众(一把手) + 停止条件'],['质量门','决策问题能否一句话答"是/否/往哪走"？只是"了解一下"→ 退回']],
+   n1:'框定 = "增长引擎到底坏在哪？该再造爆款，还是修结构？" 受众 = 创始人。'},
+  {c:'采',e:'Collect',line:'全要素收集:外部 7 渠道 + 内部数据底座',
+   io:[['输入','决策问题 + 任一入口(URL/账号/文档)'],['积木','<code>agent-reach</code>(7渠道);活体UI→<code>interface-reverse-engineer</code>;大库→<code>db-reverse-engineer</code> Step1'],['输出','原始素材池 + 数据基座(每数字标口径/源/时点)'],['质量门','每个数字能否答"什么口径、哪来的、哪个时点"？口径未知 → 不入盘']],
+   n1:'走 interface-reverse-engineer 读活体运营看板，抽内嵌 JSON:133 日 + 36 月 + 退款 + 目标，<b>verbatim 复用一个数字不改</b>。'},
+  {c:'分',e:'Classify',line:'分门别类成 IP 企业八元素分类法(MECE)',
+   io:[['输入','原始素材池 + 数据基座'],['积木','<code>db-reverse-engineer</code> Step2 启发式七维 + 「IP 企业八元素」'],['输出','元素清单 + 标签(来源/口径/可信度/敏感级)'],['质量门','八元素 MECE 吗？有没有无处归类 / 重复归类？']],
+   n1:'六类拆解(部门/平台/账号/退款/目标/转化)→ 映射八元素;资本(股权)与治理(口径)索引但未深挖(敏感+缺数据)。'},
+  {c:'炼',e:'Distill',line:'层层萃取 L1→L5 + 横纵双轴交叉',
+   io:[['输入','分好类的八元素'],['积木','<code>info-5l</code>(L1碎片→L4洞察→L5单论断) + <code>hv-deep-research</code>(纵=历时/横=共时)'],['输出','洞察候选(L4 级) + 可复现框架'],['质量门','萃取到 L4 了吗？(L2 只是特征)双轴交叉出"单轴看不见"的东西了吗？']],
+   n1:'L4① "毛 GMV 是虚账，净收入才是真相";L4② "增长不来自加产能，来自修结构";交叉:旗舰单账号 4→5 月 -68% 拖垮全公司 -32%。'},
+  {c:'断',e:'Converge',line:'收敛成战略论断金字塔',
+   io:[['输入','L4 洞察候选(多条)'],['积木','<code>high-density-mckinsey-report-designer</code>(GT+SCQA+MECE+Action Title) + <code>osa-strategy-card-distiller</code> 七门'],['输出','母论断 + 4 支柱 + 3 个 10× + RACI + "5 件不该做"'],['质量门','三质检:① 唯一(全盘只服务这句) ② 可证伪 ③ 行动(每条派生决策)']],
+   n1:'GT = "毛 GMV 是虚账…53% 退款 / 57% 单账号 / 85% 单平台…修三件结构"。4 支柱 MECE = 质量 × 集中 × 矩阵 × 隐藏引擎。'},
+  {c:'现',e:'Render',line:'收纳成高密度战略仪表盘(战略层 + 运营钻取双层)',
+   io:[['输入','母论断 + 4 支柱 + 行动'],['积木','<code>high-info-density-dashboard-designer</code>(12维+6模块) + <code>taste-skill</code> 工艺'],['输出','自包含仪表盘 · 每 tab 强制 4 件套(Action Title+证据+So-What+决策)'],['质量门','12 维 ≥4 分 + 8 反模式零命中']],
+   n1:'11 视图(6 战略 + 5 运营) + 毛/净 toggle 签名交互 + 象牙宣纸老钱风;净收入/达标率/四象限全 JS 现算(_derived)。'},
+  {c:'养',e:'Govern',line:'治理与代谢:让仪表盘成活器官',
+   io:[['输入','建好的仪表盘'],['积木','<code>yuanli-os-company-brain</code>(三圈+promotion gate+右时召回);敏感隔离原则=wiki 概念 <code>industrial-ip-equity-architecture</code>'],['输出','元信息层(provenance/新鲜度) + 演化轨迹 + 刷数据即重算'],['质量门','派生层"现算"还是"硬编码"？敏感数据硬隔离了吗？附录 D 假设跟踪在吗？']],
+   n1:'派生层现算(刷数据自动重算) + 附录 D 标 5 条口径不确定性 + 财务口径(净利≠净收入)摆台面不藏小字。'},
+];
+const BLOCKS=[
+  ['0 框','research-design-gate','研究设计门 P0'],
+  ['0 框','yuanli-research-max','研究操作系统'],
+  ['1 采','agent-reach','全要素多渠道收集'],
+  ['1 采','interface-reverse-engineer','活体 UI 逆向抽数据'],
+  ['1·2','db-reverse-engineer','大库逆向 + 七维分类'],
+  ['3 炼','info-5l','五层萃取 L1→L5'],
+  ['3 炼','hv-deep-research','横纵双轴分析'],
+  ['4 断','high-density-mckinsey-report-designer','金字塔 / SCQA / MECE'],
+  ['4 断','osa-strategy-card-distiller','七门收敛 O×S×A'],
+  ['5 现','high-info-density-dashboard-designer','12 维 + 6 模块'],
+  ['5 现','taste-skill','视觉工艺把关'],
+  ['6 养','yuanli-os-company-brain','三圈治理 + 右时召回'],
+  ['6 养','industrial-ip-equity-architecture','wiki 概念 · 股权隔离原则'],
+];
+const ELEMENTS=[
+  ['Ⅰ','质量','收入/退款/净/毛利','毛虚高'],
+  ['Ⅱ','流量','曝光/转化/千次GMV','峰值不可外推'],
+  ['Ⅲ','IP矩阵','账号/人设/平台分布','僵尸账号'],
+  ['Ⅳ','组织','部门/人效/RACI','隐藏引擎被掩盖'],
+  ['Ⅴ','资本','股权/控制权/融资','敏感·硬隔离'],
+  ['Ⅵ','时间','月度/环比/cohort','部分月不可比'],
+  ['Ⅶ','目标','年度目标/达标率','目标失真'],
+  ['Ⅷ','治理','口径/三圈/敏感隔离','口径不一=不可比'],
+];
+const RADAR=[
+  ['决策密度',5],['GT 唯一',5],['Action Title',5],['So-What',5],
+  ['证据回源',5],['MECE 收敛',5],['口径透明',5],['状态机',4],
+  ['时序脉象',4],['元信息',4],['演化重算',4],['工艺收敛',5],
+];
+
+/* ===== render ===== */
+const flow=document.getElementById('flow');
+FLOW.forEach((n,i)=>{
+  const d=document.createElement('div');d.className='fnode';
+  d.innerHTML=`<div class="fc">${n.c}</div><div class="fe">${n.e}</div><div class="fd">${n.d}</div>${i<FLOW.length-1?'<span class="arr">▶</span>':''}`;
+  flow.appendChild(d);
+});
+const stages=document.getElementById('stages');
+STAGES.forEach((s,i)=>{
+  const rows=s.io.map(r=>`<div class="iorow"><div class="iol">${r[0]}</div><div class="iov">${r[1]}</div></div>`).join('');
+  const el=document.createElement('details');el.className='stage';if(i===0)el.open=true;
+  el.innerHTML=`<summary><div class="schar">${s.c}</div><div class="smid"><div class="sname">${s.c} · ${{框:'Frame',采:'Collect',分:'Classify',炼:'Distill',断:'Converge',现:'Render',养:'Govern'}[s.c]?'':''}<em>${s.e}</em></div><div class="sline">${s.line}</div></div><span class="smark">◆</span></summary>
+    <div class="sbody">${rows}<div class="n1"><span class="tag">N=1</span><div>${s.n1}</div></div></div>`;
+  stages.appendChild(el);
+});
+const blocks=document.getElementById('blocks');
+BLOCKS.forEach(b=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${b[0]}</td><td><code>${b[1]}</code></td><td>${b[2]}</td><td class="ok"><svg width="13" height="13" viewBox="0 0 16 16" aria-label="已验证"><path d="M3 8.6l3.3 3.3L13 4.4" fill="none" stroke="#243B30" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></td>`;blocks.appendChild(tr);});
+const elem=document.getElementById('elements');
+ELEMENTS.forEach(e=>{const li=document.createElement('li');li.innerHTML=`<span class="em">${e[0]}</span><b>${e[1]}</b><span>${e[2]}</span><span class="ed">${e[3]}</span>`;elem.appendChild(li);});
+
+/* ===== radar (pure SVG, no CDN) ===== */
+(function(){
+  const svg=document.getElementById('radar');const cx=180,cy=180,R=128,N=RADAR.length;
+  const NS='http://www.w3.org/2000/svg';
+  const pt=(ang,r)=>[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+  const ang=i=>-Math.PI/2+i*2*Math.PI/N;
+  let h='';
+  // rings
+  for(let k=1;k<=5;k++){
+    const r=R*k/5;let p='';
+    for(let i=0;i<N;i++){const[x,y]=pt(ang(i),r);p+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}
+    h+=`<path d="${p}Z" fill="none" stroke="#DCD2BD" stroke-width="${k===5?1.2:0.7}"/>`;
+  }
+  // axes + labels
+  for(let i=0;i<N;i++){
+    const[x,y]=pt(ang(i),R);h+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#DCD2BD" stroke-width="0.7"/>`;
+    const[lx,ly]=pt(ang(i),R+19);const a=ang(i);
+    const anchor=Math.abs(Math.cos(a))<0.3?'middle':(Math.cos(a)>0?'start':'end');
+    h+=`<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" font-size="9.5" fill="#574F43" text-anchor="${anchor}" font-family="Georgia,serif">${RADAR[i][0]}</text>`;
+  }
+  // data polygon
+  let dp='';RADAR.forEach((d,i)=>{const[x,y]=pt(ang(i),R*d[1]/5);dp+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';});
+  h+=`<path d="${dp}Z" fill="rgba(110,42,48,0.13)" stroke="#6E2A30" stroke-width="1.6"/>`;
+  RADAR.forEach((d,i)=>{const[x,y]=pt(ang(i),R*d[1]/5);h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#6E2A30"/>`;});
+  svg.innerHTML=h;
+})();
+</script>
+</body>
+</html>
